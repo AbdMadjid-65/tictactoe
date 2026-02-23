@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Online | Lobby</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 2rem; color: var(--accent-blue);">Tic-Tac-Toe</h1>
+
+        <div class="modes-grid">
+            <!-- Card 1: VS Computer -->
+            <div class="mode-card">
+                <h3>🤖 VS Computer</h3>
+                <p>Challenge our AI agent. Can you beat the unbeatable?</p>
+                <div class="input-group">
+                    <label for="bot-nickname">Your Nickname</label>
+                    <input type="text" id="bot-nickname" placeholder="Player Name" maxlength="15">
+                </div>
+                <div class="input-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" class="select-input">
+                        <option value="easy">Easy (Random)</option>
+                        <option value="medium">Medium (Hybrid)</option>
+                        <option value="hard" selected>Hard (Minimax)</option>
+                    </select>
+                </div>
+                <button id="start-bot-btn" class="btn btn-primary">Start Game</button>
+            </div>
+
+            <!-- Card 2: VS Friend (Local) -->
+            <div class="mode-card">
+                <h3>👥 VS Friend (Local)</h3>
+                <p>Play with a friend on the same device.</p>
+                <div class="input-group">
+                    <label for="p1-nickname">Player 1 (X)</label>
+                    <input type="text" id="p1-nickname" placeholder="Name 1" maxlength="15">
+                </div>
+                <div class="input-group">
+                    <label for="p2-nickname">Player 2 (O)</label>
+                    <input type="text" id="p2-nickname" placeholder="Name 2" maxlength="15">
+                </div>
+                <button id="start-local-btn" class="btn btn-primary">Start Game</button>
+            </div>
+
+            <!-- Card 3: VS Friend (Online) -->
+            <div class="mode-card">
+                <h3>🌐 VS Friend Online</h3>
+                <p>Create or join a private room to play remotely.</p>
+                <div class="input-group">
+                    <label for="online-nickname">Your Nickname</label>
+                    <input type="text" id="online-nickname" placeholder="Your Name" maxlength="15">
+                </div>
+                <div id="online-options">
+                    <button id="create-btn" class="btn btn-primary" style="margin-bottom: 0.5rem;">Create Room</button>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem;">
+                        <input type="text" id="room-code" placeholder="6-digit code" maxlength="6"
+                            style="text-transform: uppercase;">
+                        <button id="join-btn" class="btn btn-outline"
+                            style="margin-top: 0; white-space: nowrap;">Join</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="how-to-play">
+            <h3>How to Play</h3>
+            <p>1. Create a room and share the code with a friend.</p>
+            <p>2. Take turns placing your symbol (X or O) on the 3x3 grid.</p>
+            <p>3. First to get 3 in a row, column, or diagonal wins!</p>
+        </div>
+
+        <div id="error-display" class="status" style="color: var(--error-color); margin-top: 1rem; font-weight: bold;">
+        </div>
+    </div>
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

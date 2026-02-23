@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Online | Game Board</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container" style="max-width: 600px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div>
+                <h2 id="room-display" style="font-size: 1rem; color: var(--text-secondary);">Room: <span
+                        style="color: var(--accent-blue);">------</span></h2>
+            </div>
+            <div class="status" id="connection-status" style="margin: 0;"></div>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div id="player-x-name" class="nickname-display">Player 1 (X)</div>
+                <div id="score-x" class="score-value">0</div>
+            </div>
+            <div class="score-item">
+                <div style="color: var(--text-secondary);">Draws</div>
+                <div id="score-draw" class="score-value">0</div>
+            </div>
+            <div class="score-item">
+                <div id="player-o-name" style="color: var(--accent-orange); font-weight: 600;">Player 2 (O)</div>
+                <div id="score-o" class="score-value">0</div>
+            </div>
+        </div>
+
+        <div id="turn-indicator" class="status"
+            style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem;">
+        </div>
+
+        <div class="board" id="game-board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div style="text-align: center;">
+            <button id="leave-btn" class="btn btn-outline" style="width: auto; padding: 0.5rem 1.5rem;">Leave
+                Game</button>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <h1 id="result-title">YOU WIN! 🎉</h1>
+            <p id="result-msg" style="color: var(--text-secondary); margin: 1rem 0;">That was a great game.</p>
+            <button id="rematch-btn" class="btn btn-primary">Play Again</button>
+            <button id="modal-leave-btn" class="btn btn-outline">Quit to Lobby</button>
+        </div>
+    </div>
+
+    <!-- Dynamic Script Loader -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const mode = params.get('mode');
+        const roomDisplay = document.querySelector('#room-display span');
+
+        function loadScript(src, callback) {
+            const s = document.createElement('script');
+            s.src = src;
+            s.onload = callback;
+            document.body.appendChild(s);
+        }
+
+        if (mode === 'bot') {
+            roomDisplay.textContent = 'VS Computer';
+            loadScript('js/minimax.js', () => {
+                loadScript('js/bot.js', () => {
+                    const nickname = params.get('nickname');
+                    const difficulty = params.get('difficulty');
+                    initBotGame(nickname, difficulty);
+                });
+            });
+
+        } else if (mode === 'local') {
+            roomDisplay.textContent = 'Local PvP';
+            loadScript('js/local.js', () => {
+                const p1 = params.get('p1');
+                const p2 = params.get('p2');
+                initLocalGame(p1, p2);
+            });
+
+        } else {
+            // Online mode
+            loadScript('/socket.io/socket.io.js', () => {
+                loadScript('js/socket.js', () => {
+                    const nickname = params.get('nickname');
+                    initOnlineGame(nickname);
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
